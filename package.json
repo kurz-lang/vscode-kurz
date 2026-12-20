@@ -2,15 +2,18 @@
   "name": "aipl",
   "displayName": "AIPL",
   "description": "Run AIPL programs with the play button, with coloured code.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publisher": "aipl",
+  "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/TheAbdullahSaleem/AIPL.git" },
   "engines": { "vscode": "^1.80.0" },
   "categories": ["Programming Languages"],
   "main": "./extension.js",
   "activationEvents": [],
+  "scripts": { "vscode:prepublish": "node pack.js" },
+  "extensionKind": ["workspace"],
   "capabilities": {
-    "untrustedWorkspaces": { "supported": false, "description": "Running a program starts aipl.exe from the open folder." }
+    "untrustedWorkspaces": { "supported": false, "description": "Running a program starts the AIPL compiler from the open folder, if there is one." }
   },
   "contributes": {
     "languages": [
@@ -21,7 +24,7 @@
     ],
     "commands": [
       { "command": "aipl.run", "title": "Run AIPL File", "icon": "$(play)" },
-      { "command": "aipl.build", "title": "Build AIPL Program (.exe)", "icon": "$(package)" }
+      { "command": "aipl.build", "title": "Build AIPL Program", "icon": "$(package)" }
     ],
     "menus": {
       "editor/title/run": [
@@ -40,7 +43,7 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "Where aipl.exe is. Leave empty to look in the folders above the program, then on the PATH."
+          "description": "The AIPL compiler to use. Leave empty to use a nearby AIPL folder that is set up, or else the compiler that comes with this extension."
         }
       }
     }

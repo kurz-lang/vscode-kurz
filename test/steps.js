@@ -1,0 +1,50 @@
+// Runs inside VS Code: plays and builds a program the way the buttons do.
+const assert = require("assert");
+const { spawnSync } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+const vscode = require("vscode");
+
+async function press(command, uri) {
+  let stop;
+  const ended = new Promise(resolve => { stop = vscode.tasks.onDidEndTaskProcess(event => resolve(event.exitCode)); });
+  const started = await vscode.commands.executeCommand(command, uri);
+  assert(started, `${command} did not start`);
+  const code = await ended;
+  stop.dispose();
+  return code;
+}
+
+exports.run = async () => {
+  const folder = vscode.workspace.workspaceFolders[0].uri.fsPath;
+  const uri = vscode.Uri.file(path.join(folder, "try me.aipl"));
+  fs.writeFileSync(uri.fsPath, "print(1)\n");
+  const document = await vscode.workspace.openTextDocument(uri);
+  assert.strictEqual(document.languageId, "aipl");
+  await vscode.window.showTextDocument(document);
+  const edit = new vscode.WorkspaceEdit();
+  edit.replace(uri, new vscode.Range(0, 0, 1, 0), 'write("result.txt", "héllo {6 * 7}")\nprint("built")\n');
+  await vscode.workspace.applyEdit(edit);
+
+  console.log("run, with unsaved changes and nothing downloaded");
+  assert.strictEqual(await press("aipl.run", uri), 0);
+  const result = path.join(folder, "result.txt");
+  assert.strictEqual(fs.readFileSync(result, "utf8"), "héllo 42");
+
+  console.log("run again");
+  fs.rmSync(result);
+  const before = Date.now();
+  assert.strictEqual(await press("aipl.run", uri), 0);
+  console.log(`took ${Date.now() - before} ms`);
+  assert(fs.existsSync(result));
+
+  console.log("build");
+  assert.strictEqual(await press("aipl.build", uri), 0);
+  const program = path.join(folder, process.platform === "win32" ? "try me.exe" : "try me");
+  assert.strictEqual(spawnSync(program, { cwd: folder, encoding: "utf8" }).stdout.trim(), "built");
+
+  console.log("a program with a mistake");
+  fs.writeFileSync(path.join(folder, "wrong.aipl"), "print(nothing)\n");
+  assert.strictEqual(await press("aipl.run", vscode.Uri.file(path.join(folder, "wrong.aipl"))), 1);
+  console.log("The extension works");
+};
