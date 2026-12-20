@@ -6,7 +6,7 @@ const os = require("os");
 const path = require("path");
 
 (async () => {
-  const code = await downloadAndUnzipVSCode();
+  let code = await downloadAndUnzipVSCode();
   const windows = process.platform === "win32";
   // short, because VS Code on a Mac cannot use a long path
   const work = fs.mkdtempSync(path.join(windows ? os.tmpdir() : "/tmp", "aipl-"));
@@ -16,6 +16,12 @@ const path = require("path");
   const result = spawnSync(quote(cli), [...given, ...folders, "--install-extension", path.resolve(process.argv[2])].map(quote),
     { stdio: "inherit", shell: windows });
   if (result.status !== 0) throw new Error("the extension could not be installed");
+  // On a Mac, the name of VS Code's program file depends on its version
+  if (!fs.existsSync(code)) {
+    const names = fs.readdirSync(path.dirname(code));
+    console.log(`${path.basename(code)} is not there, only ${names}`);
+    code = path.join(path.dirname(code), names[0]);
+  }
   const programs = path.join(work, "my programs");
   fs.mkdirSync(programs);
   await runTests({
