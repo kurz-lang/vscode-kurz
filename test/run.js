@@ -7,10 +7,11 @@ const path = require("path");
 
 (async () => {
   const code = await downloadAndUnzipVSCode();
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), "aipl "));
+  const windows = process.platform === "win32";
+  // short, because VS Code on a Mac cannot use a long path
+  const work = fs.mkdtempSync(path.join(windows ? os.tmpdir() : "/tmp", "aipl-"));
   const folders = [`--user-data-dir=${path.join(work, "user")}`, `--extensions-dir=${path.join(work, "extensions")}`];
   const [cli, ...given] = resolveCliArgsFromVSCodeExecutablePath(code, { reuseMachineInstall: true });
-  const windows = process.platform === "win32";
   const quote = text => windows ? `"${text}"` : text;
   const result = spawnSync(quote(cli), [...given, ...folders, "--install-extension", path.resolve(process.argv[2])].map(quote),
     { stdio: "inherit", shell: windows });
@@ -22,7 +23,7 @@ const path = require("path");
     reuseMachineInstall: true,
     extensionDevelopmentPath: path.join(__dirname, "empty"),
     extensionTestsPath: path.join(__dirname, "steps.js"),
-    launchArgs: [programs, ...folders, "--disable-workspace-trust"]
+    launchArgs: [quote(programs), ...folders, "--disable-workspace-trust"]
   });
 })().catch(problem => {
   console.error(problem);
