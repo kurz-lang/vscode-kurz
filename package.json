@@ -1,0 +1,48 @@
+{
+  "name": "aipl",
+  "displayName": "AIPL",
+  "description": "Run AIPL programs with the play button, with coloured code.",
+  "version": "0.1.0",
+  "publisher": "aipl",
+  "repository": { "type": "git", "url": "https://github.com/TheAbdullahSaleem/AIPL.git" },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": false, "description": "Running a program starts aipl.exe from the open folder." }
+  },
+  "contributes": {
+    "languages": [
+      { "id": "aipl", "aliases": ["AIPL"], "extensions": [".aipl"], "configuration": "./language.json" }
+    ],
+    "grammars": [
+      { "language": "aipl", "scopeName": "source.aipl", "path": "./grammar.json" }
+    ],
+    "commands": [
+      { "command": "aipl.run", "title": "Run AIPL File", "icon": "$(play)" },
+      { "command": "aipl.build", "title": "Build AIPL Program (.exe)", "icon": "$(package)" }
+    ],
+    "menus": {
+      "editor/title/run": [
+        { "command": "aipl.run", "when": "resourceExtname == .aipl", "group": "navigation@0" },
+        { "command": "aipl.build", "when": "resourceExtname == .aipl", "group": "navigation@1" }
+      ],
+      "commandPalette": [
+        { "command": "aipl.run", "when": "resourceExtname == .aipl" },
+        { "command": "aipl.build", "when": "resourceExtname == .aipl" }
+      ]
+    },
+    "configuration": {
+      "title": "AIPL",
+      "properties": {
+        "aipl.path": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Where aipl.exe is. Leave empty to look in the folders above the program, then on the PATH."
+        }
+      }
+    }
+  }
+}

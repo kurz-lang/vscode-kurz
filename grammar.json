@@ -1,0 +1,41 @@
+{
+  "scopeName": "source.aipl",
+  "patterns": [{ "include": "#code" }],
+  "repository": {
+    "code": {
+      "patterns": [
+        { "name": "comment.line.number-sign.aipl", "match": "#.*$" },
+        { "include": "#text" },
+        { "name": "constant.numeric.aipl", "match": "\\b\\d+(\\.\\d+)?\\b" },
+        { "name": "constant.language.aipl", "match": "\\b(true|false)\\b" },
+        { "name": "variable.language.self.aipl", "match": "\\bself\\b" },
+        { "name": "keyword.operator.word.aipl", "match": "\\b(and|or|not|in)\\b" },
+        {
+          "match": "\\b(model)\\s+(\\w+)",
+          "captures": { "1": { "name": "storage.type.aipl" }, "2": { "name": "entity.name.type.aipl" } }
+        },
+        { "name": "keyword.control.aipl", "match": "\\b(if|else|for|while|return|use|try|fail)\\b" },
+        { "name": "support.type.aipl", "match": "\\b(Integer|Decimal|Boolean|Text)\\b" },
+        { "name": "entity.name.function.aipl", "match": "\\b[^\\W\\d]\\w*(?=\\()" },
+        { "name": "keyword.operator.aipl", "match": "=>|\\.\\.<?|//|[-+*/]=|[=!<>]=|[-+*/%<>=]" }
+      ]
+    },
+    "text": {
+      "name": "string.quoted.double.aipl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        { "name": "constant.character.escape.aipl", "match": "\\\\." },
+        {
+          "name": "meta.embedded.aipl",
+          "begin": "\\{",
+          "end": "(:\\+?\\.\\d+f)?\\}",
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.aipl" } },
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.aipl" } },
+          "patterns": [{ "include": "#braces" }, { "include": "#code" }]
+        }
+      ]
+    },
+    "braces": { "begin": "\\{", "end": "\\}", "patterns": [{ "include": "#braces" }, { "include": "#code" }] }
+  }
+}
