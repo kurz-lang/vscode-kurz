@@ -7,5 +7,5 @@ fs.rmSync(folder, { recursive: true, force: true });
 fs.mkdirSync(folder);
 for (const name of fs.readdirSync(path.join(root, "bin"))) fs.copyFileSync(path.join(root, "bin", name), path.join(folder, name));
 fs.copyFileSync(path.join(root, "aipl.exe"), path.join(folder, "aipl-windows-x64.exe"));
-fs.copyFileSync(path.join(root, "runtime.c"), path.join(folder, "runtime.c"));
+fs.copyFileSync(path.join(root, "compiler", "runtime.c"), path.join(folder, "runtime.c"));
 fs.copyFileSync(path.join(root, "LICENSE"), path.join(__dirname, "LICENSE"));
