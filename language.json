@@ -6,8 +6,9 @@
     { "open": "\"", "close": "\"", "notIn": ["string", "comment"] }
   ],
   "surroundingPairs": [["(", ")"], ["[", "]"], ["{", "}"], ["\"", "\""]],
+  "folding": { "offSide": true },
   "indentationRules": {
-    "increaseIndentPattern": "^[^#\"]*(:|[^=!<>+\\-*/]=)\\s*(#.*)?$",
-    "decreaseIndentPattern": "^\\s*else\\b.*:\\s*(#.*)?$"
+    "increaseIndentPattern": "^[^#\"]*(:|=>|[^=!<>+\\-*/:]=)\\s*(#.*)?$",
+    "decreaseIndentPattern": "^\\s*(else|catch)\\b.*:\\s*(#.*)?$"
   }
 }

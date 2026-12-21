@@ -11,6 +11,9 @@ const path = require("path");
   // short, because VS Code on a Mac cannot use a long path
   const work = fs.mkdtempSync(path.join(windows ? os.tmpdir() : "/tmp", "aipl-"));
   const folders = [`--user-data-dir=${path.join(work, "user")}`, `--extensions-dir=${path.join(work, "extensions")}`];
+  // The test uses the AIPL that comes with the extension, not a newer one from GitHub
+  fs.mkdirSync(path.join(work, "user", "User"), { recursive: true });
+  fs.writeFileSync(path.join(work, "user", "User", "settings.json"), JSON.stringify({ "aipl.updates": false }));
   const [cli, ...given] = resolveCliArgsFromVSCodeExecutablePath(code, { reuseMachineInstall: true });
   const quote = text => windows ? `"${text}"` : text;
   const result = spawnSync(quote(cli), [...given, ...folders, "--install-extension", path.resolve(process.argv[2])].map(quote),

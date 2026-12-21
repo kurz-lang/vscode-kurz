@@ -38,13 +38,23 @@ exports.run = async () => {
   console.log(`took ${Date.now() - before} ms`);
   assert(fs.existsSync(result));
 
+  console.log("the standard library, from the extension");
+  const library = vscode.Uri.file(path.join(folder, "library.aipl"));
+  fs.writeFileSync(library.fsPath, [
+    'greet(name, greeting = "Hello") = "{greeting}, {name}"',
+    'ages := {Ana = 30}',
+    'write("library.txt", "{greet("é")} {sqrt(16)} {today().year > 2000} {ages}")'
+  ].join("\n") + "\n");
+  assert.strictEqual(await press("aipl.run", library), 0);
+  assert.strictEqual(fs.readFileSync(path.join(folder, "library.txt"), "utf8"), "Hello, é 4.0 true {Ana = 30}");
+
   console.log("build");
   assert.strictEqual(await press("aipl.build", uri), 0);
   const program = path.join(folder, process.platform === "win32" ? "try me.exe" : "try me");
   assert.strictEqual(spawnSync(program, { cwd: folder, encoding: "utf8" }).stdout.trim(), "built");
 
   console.log("a program with a mistake");
-  fs.writeFileSync(path.join(folder, "wrong.aipl"), "print(nothing)\n");
+  fs.writeFileSync(path.join(folder, "wrong.aipl"), "print(missing)\n");
   assert.strictEqual(await press("aipl.run", vscode.Uri.file(path.join(folder, "wrong.aipl"))), 1);
   console.log("The extension works");
 };

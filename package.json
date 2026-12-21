@@ -1,39 +1,112 @@
 {
   "name": "aipl",
   "displayName": "AIPL",
-  "description": "Run AIPL programs with the play button, with coloured code.",
-  "version": "0.2.0",
+  "description": "Run AIPL programs with one click, with colours for AIPL code. Keeps the AIPL language up to date.",
+  "version": "0.3.0",
   "publisher": "aipl",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/TheAbdullahSaleem/AIPL.git" },
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Programming Languages"],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1e2a3a",
+    "theme": "dark"
+  },
+  "homepage": "https://theabdullahsaleem.github.io/AIPL/",
+  "bugs": {
+    "url": "https://github.com/TheAbdullahSaleem/AIPL/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheAbdullahSaleem/AIPL.git",
+    "directory": "vscode"
+  },
+  "keywords": [
+    "aipl",
+    "programming language",
+    "compiler",
+    "llvm",
+    "run"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
   "main": "./extension.js",
-  "activationEvents": [],
-  "scripts": { "vscode:prepublish": "node pack.js" },
-  "extensionKind": ["workspace"],
+  "activationEvents": [
+    "onLanguage:aipl"
+  ],
+  "scripts": {
+    "vscode:prepublish": "node pack.js"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
   "capabilities": {
-    "untrustedWorkspaces": { "supported": false, "description": "Running a program starts the AIPL compiler from the open folder, if there is one." }
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Running a program starts the AIPL compiler from the open folder, if there is one."
+    }
   },
   "contributes": {
     "languages": [
-      { "id": "aipl", "aliases": ["AIPL"], "extensions": [".aipl"], "configuration": "./language.json" }
+      {
+        "id": "aipl",
+        "aliases": [
+          "AIPL"
+        ],
+        "extensions": [
+          ".aipl"
+        ],
+        "configuration": "./language.json"
+      }
     ],
     "grammars": [
-      { "language": "aipl", "scopeName": "source.aipl", "path": "./grammar.json" }
+      {
+        "language": "aipl",
+        "scopeName": "source.aipl",
+        "path": "./grammar.json"
+      }
     ],
     "commands": [
-      { "command": "aipl.run", "title": "Run AIPL File", "icon": "$(play)" },
-      { "command": "aipl.build", "title": "Build AIPL Program", "icon": "$(package)" }
+      {
+        "command": "aipl.run",
+        "title": "Run AIPL File",
+        "icon": "$(play)"
+      },
+      {
+        "command": "aipl.build",
+        "title": "Build AIPL Program",
+        "icon": "$(package)"
+      },
+      {
+        "command": "aipl.update",
+        "title": "Get the Newest Version",
+        "category": "AIPL"
+      }
     ],
     "menus": {
       "editor/title/run": [
-        { "command": "aipl.run", "when": "resourceExtname == .aipl", "group": "navigation@0" },
-        { "command": "aipl.build", "when": "resourceExtname == .aipl", "group": "navigation@1" }
+        {
+          "command": "aipl.run",
+          "when": "resourceExtname == .aipl",
+          "group": "navigation@0"
+        },
+        {
+          "command": "aipl.build",
+          "when": "resourceExtname == .aipl",
+          "group": "navigation@1"
+        }
       ],
       "commandPalette": [
-        { "command": "aipl.run", "when": "resourceExtname == .aipl" },
-        { "command": "aipl.build", "when": "resourceExtname == .aipl" }
+        {
+          "command": "aipl.run",
+          "when": "resourceExtname == .aipl"
+        },
+        {
+          "command": "aipl.build",
+          "when": "resourceExtname == .aipl"
+        }
       ]
     },
     "configuration": {
@@ -43,7 +116,13 @@
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "The AIPL compiler to use. Leave empty to use a nearby AIPL folder that is set up, or else the compiler that comes with this extension."
+          "description": "The AIPL compiler to use. Leave empty to use a nearby AIPL folder that is set up, or else the AIPL that comes with this extension."
+        },
+        "aipl.updates": {
+          "type": "boolean",
+          "default": true,
+          "scope": "machine",
+          "description": "Get new versions of the AIPL language from GitHub by itself, once a day. Only versions that passed all of AIPL's tests are used."
         }
       }
     }

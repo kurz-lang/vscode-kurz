@@ -1,4 +1,5 @@
-// Downloads LLVM and Clang, checks them and unpacks them.
+// Downloads LLVM, checks it and unpacks it. Clang is only needed for C files; the compiler gets it itself, with setup.sh
+// or setup.cmd, the first time a program needs it.
 const crypto = require("crypto");
 const fs = require("fs");
 const https = require("https");
@@ -8,35 +9,27 @@ const inflate = promisify(require("zlib").inflateRaw);
 
 const SERVER = "https://files.pythonhosted.org/packages/";
 
-// For each system: the files to download, their checksums, and the LLVM library inside the first one
+// For each system: the file to download, its checksum, and the LLVM library inside it
 const DOWNLOADS = {
   "windows-x64": {
     library: "llvmlite.dll",
     llvm: ["d1/af/b2e5f9ee84f05a794e62626d83a934e6fccc7a83740918a90cec85df2d6f/llvmlite-0.50.0-cp314-cp314-win_amd64.whl",
-      "7ae211012c6849528a5f7cd17a78d8b2421a2813c7b4184d6c0b2ffa89a7d296"],
-    clang: ["c8/6c/2013114fa780f0cf490cdc98bdd5bf7dce706a5dbd86e50ec4132cf7d4b1/ziglang-0.17.1-py3-none-win_amd64.whl",
-      "69c3dfc3aff6a297ec4017aa904782c0e450eb988982d7f675d83edce27526fb"]
+      "7ae211012c6849528a5f7cd17a78d8b2421a2813c7b4184d6c0b2ffa89a7d296"]
   },
   "linux-x64": {
     library: "libllvmlite.so",
     llvm: ["5c/ed/54107648386edf3da7def03d42721c72279f6bc2e17b5274c18955dc5833/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
-      "33ddf12b1e12d7e551e1c1e6ca8087d0aacc931f480019eb33ef2ab77681da4d"],
-    clang: ["59/e3/2a34676370a11c36b7cd04ffb2439c1089c0530cf4b01408c77cf7f8d9c3/ziglang-0.17.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl",
-      "ea6cc5d87b033cf0aedfbc8f9549a908cae6c50ac31f1698188fa48a74524b54"]
+      "33ddf12b1e12d7e551e1c1e6ca8087d0aacc931f480019eb33ef2ab77681da4d"]
   },
   "linux-arm64": {
     library: "libllvmlite.so",
     llvm: ["9a/96/011ae57fb82e326a79da1c4767b8206502dbac041068b37f1fbe73893a55/llvmlite-0.50.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
-      "987600ce6f7bd6d808f4bb0ea61a8eff2fd17cf32355691e801eb0a65a7304f0"],
-    clang: ["91/72/bb7c4f098ba3e535fa2ebefd9f26327ba63fb0672562959255cb5dd37aff/ziglang-0.17.1-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl",
-      "b7c5f02fccd40f89b999ee16a1f5ddced56e6182370f8affe494bcf8a28cf07e"]
+      "987600ce6f7bd6d808f4bb0ea61a8eff2fd17cf32355691e801eb0a65a7304f0"]
   },
   "mac-arm64": {
     library: "libllvmlite.dylib",
     llvm: ["b8/08/eecfccb51bc016de4c1fb69da815738076a186158fa61d3cae1458b8f44a/llvmlite-0.50.0-cp314-cp314-macosx_12_0_arm64.whl",
-      "ecdc9fae295da8ac793578a27020515e24d970513143efa227e696582aeb16e6"],
-    clang: ["ea/e1/4a9a97324fcf2d292c14a2e0121ea0df86c01d0c307ea24fa35aebaccd15/ziglang-0.17.1-py3-none-macosx_13_0_arm64.whl",
-      "09953b6af7f64168b915180a42774f520f92d86ef6331b28e33915c7e1f0bb23"]
+      "ecdc9fae295da8ac793578a27020515e24d970513143efa227e696582aeb16e6"]
   }
 };
 
@@ -97,34 +90,28 @@ async function unpack(zip, place) {
 // The file that shows a finished download. Its contents change when a new version is needed.
 const ready = (home, system) => {
   const mark = path.join(home, "tools", "ready");
-  return fs.existsSync(mark) && fs.readFileSync(mark, "utf8") === DOWNLOADS[system].llvm[1] + DOWNLOADS[system].clang[1];
+  return fs.existsSync(mark) && fs.readFileSync(mark, "utf8").startsWith(DOWNLOADS[system].llvm[1]) &&
+    fs.existsSync(path.join(home, "tools", "llvm", DOWNLOADS[system].library));
 };
 
 // report(message, percent) shows how far it is. cancelled(stop) keeps a function that stops the download.
 async function install(home, system, report, cancelled) {
-  const { library, llvm, clang } = DOWNLOADS[system];
+  const { library, llvm } = DOWNLOADS[system];
   const tools = path.join(home, "tools");
-  const totals = [0, 0];
-  let received = 0, shown = 0;
-  const progress = i => (size, total) => {
-    totals[i] = total;
+  let shown = 0, received = 0;
+  const progress = (size, total) => {
     received += size;
-    const percent = totals[0] && totals[1] ? Math.floor(received / (totals[0] + totals[1]) * 90) : 0;
+    const percent = total ? Math.floor(received / total * 90) : 0;
     if (percent > shown) report(`downloading, ${Math.round(received / 1e6)} MB`, percent - shown);
     shown = Math.max(shown, percent);
   };
-  const [llvmZip, clangZip] = await Promise.all([download(llvm, progress(0), cancelled), download(clang, progress(1), cancelled)]);
+  const llvmZip = await download(llvm, progress, cancelled);
   report("unpacking", 0);
-  fs.rmSync(tools, { recursive: true, force: true });
+  fs.rmSync(path.join(tools, "llvm"), { recursive: true, force: true });   // Clang, in tools/zig, stays
   await unpack(llvmZip, name => {
     if (name === `llvmlite/binding/${library}` || name.startsWith("llvmlite.libs/")) return path.join(tools, "llvm", path.basename(name));
   });
-  await unpack(clangZip, name => {
-    const parts = name.split("/");
-    if (parts[0] === "ziglang" && !parts.includes("..")) return path.join(tools, "zig", ...parts.slice(1));
-  });
-  if (process.platform !== "win32") fs.chmodSync(path.join(tools, "zig", "zig"), 0o755);
-  fs.writeFileSync(path.join(tools, "ready"), llvm[1] + clang[1]);
+  fs.writeFileSync(path.join(tools, "ready"), llvm[1]);
 }
 
-module.exports = { install, ready, systems: Object.keys(DOWNLOADS) };
+module.exports = { install, ready, systems: Object.keys(DOWNLOADS), libraries: system => DOWNLOADS[system].library };

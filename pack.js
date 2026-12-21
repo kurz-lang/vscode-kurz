@@ -1,11 +1,35 @@
-// Collects the compiler for each system before the extension is packed. To pack it: npx @vscode/vsce package
+// Collects the AIPL language for each system before the extension is packed, in the layout that language.js
+// expects. To pack it: npx @vscode/vsce package -o aipl.vsix
+const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
+const { systems } = require("./download.js");
+
 const root = path.join(__dirname, "..");
 const folder = path.join(__dirname, "aipl");
+const copy = (from, to) => {
+  fs.mkdirSync(path.dirname(path.join(folder, to)), { recursive: true });
+  fs.copyFileSync(path.join(root, from), path.join(folder, to));
+};
+
 fs.rmSync(folder, { recursive: true, force: true });
 fs.mkdirSync(folder);
-for (const name of fs.readdirSync(path.join(root, "bin"))) fs.copyFileSync(path.join(root, "bin", name), path.join(folder, name));
-fs.copyFileSync(path.join(root, "aipl.exe"), path.join(folder, "aipl-windows-x64.exe"));
-fs.copyFileSync(path.join(root, "compiler", "runtime.c"), path.join(folder, "runtime.c"));
+for (const system of systems) {
+  copy(system === "windows-x64" ? "aipl.exe" : path.join("bin", `aipl-${system}`), `aipl-${system}${system === "windows-x64" ? ".exe" : ""}`);
+  for (const part of ["runtime", "extras"]) copy(path.join("compiler", "support", `${system}-${part}.ll`), path.join("support", `${system}-${part}.ll`));
+}
+for (const name of fs.readdirSync(path.join(root, "lib"))) {
+  if (name.endsWith(".aipl")) copy(path.join("lib", name), path.join("lib", name));
+}
+copy(path.join("compiler", "runtime.c"), "runtime.c");
+copy("setup.sh", "setup.sh");
+copy("setup.cmd", "setup.cmd");
 fs.copyFileSync(path.join(root, "LICENSE"), path.join(__dirname, "LICENSE"));
+
+// The version: the git commit, and its time. With changes that are not committed yet, it is newer than the commit.
+const git = (...words) => execFileSync("git", words, { cwd: root, encoding: "utf8" }).trim();
+const changed = git("status", "--porcelain", "--", "aipl.exe", "bin", "lib", "compiler", "setup.sh", "setup.cmd") !== "";
+const commit = git("rev-parse", "HEAD");
+const version = changed ? { commit: `${commit}+changes`, date: new Date().toISOString() } : { commit, date: git("log", "-1", "--format=%cI") };
+fs.writeFileSync(path.join(folder, "version.json"), JSON.stringify(version));
+console.log(`AIPL ${version.commit} from ${version.date}`);
