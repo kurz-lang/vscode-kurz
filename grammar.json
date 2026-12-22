@@ -23,7 +23,7 @@
           "captures": { "1": { "name": "keyword.control.kurz" } }
         },
         { "name": "storage.modifier.kurz", "match": "^\\s*keep\\b" },
-        { "name": "keyword.control.kurz", "match": "\\b(if|else|for|while|return|use|try|catch|fail|break|continue)\\b" },
+        { "name": "keyword.control.kurz", "match": "\\b(if|else|elif|for|while|return|use|try|catch|fail|break|continue)\\b" },
         { "name": "support.type.kurz", "match": "(?<![.\\w])(int|float|bool|text)\\b(?!\\s*\\()" },
         { "name": "constant.other.kurz", "match": "\\b[A-Z][A-Z0-9_]+\\b" },
         { "name": "entity.name.type.kurz", "match": "\\b[A-Z]\\w*\\b" },

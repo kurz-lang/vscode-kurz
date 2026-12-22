@@ -1,5 +1,10 @@
 # Changes
 
+## 0.0.2
+
+- Colours for `elif`, which is short for `else if`; it lines up with its `if` as you type.
+- Comes with the newest Kurz: clearer mistakes that say what was meant, and a faster `kurz run`.
+
 ## 0.0.1
 
 The first release.
