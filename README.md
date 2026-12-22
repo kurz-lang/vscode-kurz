@@ -1,6 +1,6 @@
 # Kurz for VS Code
 
-Run [Kurz](https://theabdullahsaleem.github.io/KURZ/) programs with one click. Kurz is a small, readable language that compiles to fast machine code and needs few tokens when AI writes it.
+Run [Kurz](https://theabdullahsaleem.github.io/kurz/) programs with one click. Kurz is a small, readable language that compiles to fast machine code and needs few tokens when AI writes it.
 
 ```
 name := ask("What is your name? ")
@@ -49,4 +49,4 @@ Intel Macs are not supported yet.
 
 ## Learn Kurz
 
-The [guide](https://theabdullahsaleem.github.io/KURZ/) explains the whole language with examples you can run. Problems and ideas are welcome as [issues on GitHub](https://github.com/TheAbdullahSaleem/kurz/issues).
+The [guide](https://theabdullahsaleem.github.io/kurz/) explains the whole language with examples you can run. Problems and ideas are welcome as [issues on GitHub](https://github.com/TheAbdullahSaleem/kurz/issues).
