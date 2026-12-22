@@ -1,6 +1,6 @@
 {
-  "name": "kurz",
-  "displayName": "Kurz",
+  "name": "kurz-lang",
+  "displayName": "Kurz Language",
   "description": "Run Kurz programs with one click, with colours for Kurz code. Keeps the Kurz language up to date.",
   "version": "0.0.1",
   "publisher": "Mewton1",
