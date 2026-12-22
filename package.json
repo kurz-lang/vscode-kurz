@@ -10,13 +10,13 @@
     "color": "#1e2a3a",
     "theme": "dark"
   },
-  "homepage": "https://theabdullahsaleem.github.io/Kurz/",
+  "homepage": "https://theabdullahsaleem.github.io/KURZ/",
   "bugs": {
-    "url": "https://github.com/TheAbdullahSaleem/AIPL/issues"
+    "url": "https://github.com/TheAbdullahSaleem/kurz/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TheAbdullahSaleem/AIPL.git",
+    "url": "https://github.com/TheAbdullahSaleem/kurz.git",
     "directory": "vscode"
   },
   "keywords": [

@@ -10,7 +10,7 @@ const fs = require("fs");
 const https = require("https");
 const path = require("path");
 
-const REPOSITORY = "theabdullahsaleem/AIPL";
+const REPOSITORY = "theabdullahsaleem/kurz";
 const DAY = 24 * 60 * 60 * 1000;
 
 const executable = system => system.startsWith("windows") ? ".exe" : "";
