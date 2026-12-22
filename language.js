@@ -1,10 +1,10 @@
-// The AIPL language itself: the compiler, the standard library in lib/ and the support code. One version comes with
-// the extension. Newer ones come from GitHub: only versions that passed all of AIPL's tests there, checked once a day.
+// The Kurz language itself: the compiler, the standard library in lib/ and the support code. One version comes with
+// the extension. Newer ones come from GitHub: only versions that passed all of Kurz's tests there, checked once a day.
 //
-// A version is a folder with the same files as the folder "aipl" in the extension:
-//   aipl-<system>[.exe]  lib/*.aipl  runtime.c  support/<system>-runtime.ll  support/<system>-extras.ll
+// A version is a folder with the same files as the folder "kurz" in the extension:
+//   kurz-<system>[.exe]  lib/*.kurz  runtime.c  support/<system>-runtime.ll  support/<system>-extras.ll
 //   setup.sh  setup.cmd  version.json ({ commit, date })
-// It is put into the extension's storage folder, which the compiler uses as its home (AIPL_HOME).
+// It is put into the extension's storage folder, which the compiler uses as its home (KURZ_HOME).
 const crypto = require("crypto");
 const fs = require("fs");
 const https = require("https");
@@ -14,7 +14,7 @@ const REPOSITORY = "theabdullahsaleem/AIPL";
 const DAY = 24 * 60 * 60 * 1000;
 
 const executable = system => system.startsWith("windows") ? ".exe" : "";
-const program = (home, system) => path.join(home, `aipl${executable(system)}`);
+const program = (home, system) => path.join(home, `kurz${executable(system)}`);
 
 function readVersion(folder) {
   try {
@@ -50,10 +50,10 @@ function putInPlace(folder, home, system) {
     }
     fs.renameSync(compiler, fs.existsSync(old) ? `${compiler}.${Date.now()}.old` : old);
   }
-  place(path.join(folder, `aipl-${system}${executable(system)}`), compiler, 0o755);
+  place(path.join(folder, `kurz-${system}${executable(system)}`), compiler, 0o755);
   fs.rmSync(path.join(home, "lib"), { recursive: true, force: true });
   for (const name of fs.readdirSync(path.join(folder, "lib"))) {
-    if (name.endsWith(".aipl")) place(path.join(folder, "lib", name), path.join(home, "lib", name));
+    if (name.endsWith(".kurz")) place(path.join(folder, "lib", name), path.join(home, "lib", name));
   }
   place(path.join(folder, "runtime.c"), path.join(home, "compiler", "runtime.c"));
   for (const part of ["runtime", "extras"]) {
@@ -65,7 +65,7 @@ function putInPlace(folder, home, system) {
 }
 
 // Makes sure that the newest version there is, from the extension or from GitHub, is in the home folder.
-// busy: whether an AIPL program is running, so that the compiler must not change now.
+// busy: whether a Kurz program is running, so that the compiler must not change now.
 function useNewest(bundled, home, system, busy) {
   const now = readVersion(home);
   const waiting = path.join(home, "next");
@@ -74,7 +74,7 @@ function useNewest(bundled, home, system, busy) {
   const best = choices[0];
   if (best && fs.existsSync(program(home, system)) && !newer(best.version, now)) return now;
   if (now && busy) return now;
-  if (!best) throw new Error("the AIPL compiler is missing from the extension");
+  if (!best) throw new Error("the Kurz compiler is missing from the extension");
   putInPlace(best.folder, home, system);
   fs.rmSync(waiting, { recursive: true, force: true });
   return best.version;
@@ -83,7 +83,7 @@ function useNewest(bundled, home, system, busy) {
 // GET with a few redirects; gives back a Buffer
 function get(address, json, redirects = 5) {
   return new Promise((resolve, reject) => {
-    const headers = { "User-Agent": "aipl-vscode", Accept: json ? "application/vnd.github+json" : "*/*" };
+    const headers = { "User-Agent": "kurz-vscode", Accept: json ? "application/vnd.github+json" : "*/*" };
     const request = https.get(address, { headers }, response => {
       if ([301, 302, 307, 308].includes(response.statusCode) && response.headers.location && redirects > 0) {
         response.resume();
@@ -122,7 +122,7 @@ async function download(bundled, home, system) {
   const tree = await api(`git/trees/${found.commit}?recursive=1`);
   const files = new Map(tree.tree.filter(x => x.type === "blob").map(x => [x.path, x.sha]));
   const wanted = new Map([
-    [system.startsWith("windows") ? "aipl.exe" : `bin/aipl-${system}`, `aipl-${system}${executable(system)}`],
+    [system.startsWith("windows") ? "kurz.exe" : `bin/kurz-${system}`, `kurz-${system}${executable(system)}`],
     ["compiler/runtime.c", "runtime.c"],
     [`compiler/support/${system}-runtime.ll`, `support/${system}-runtime.ll`],
     [`compiler/support/${system}-extras.ll`, `support/${system}-extras.ll`],
@@ -130,7 +130,7 @@ async function download(bundled, home, system) {
     ["setup.cmd", "setup.cmd"]
   ]);
   for (const name of files.keys()) {
-    if (/^lib\/[^/]+\.aipl$/.test(name)) wanted.set(name, name);
+    if (/^lib\/[^/]+\.kurz$/.test(name)) wanted.set(name, name);
   }
   for (const name of wanted.keys()) {
     if (!files.has(name)) return undefined;   // this version does not have everything for this computer

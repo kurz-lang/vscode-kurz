@@ -1,52 +1,52 @@
 {
-  "scopeName": "source.aipl",
+  "scopeName": "source.kurz",
   "patterns": [{ "include": "#code" }],
   "repository": {
     "code": {
       "patterns": [
-        { "name": "comment.line.number-sign.aipl", "match": "#.*$" },
+        { "name": "comment.line.number-sign.kurz", "match": "#.*$" },
         { "include": "#text" },
-        { "name": "constant.numeric.aipl", "match": "\\b\\d[\\d_]*(\\.\\d+)?\\b" },
-        { "name": "constant.language.aipl", "match": "\\b(true|false|nothing)\\b" },
-        { "name": "variable.language.self.aipl", "match": "\\bself\\b" },
-        { "name": "keyword.operator.word.aipl", "match": "\\b(and|or|not|in|by)\\b" },
+        { "name": "constant.numeric.kurz", "match": "\\b\\d[\\d_]*(\\.\\d+)?\\b" },
+        { "name": "constant.language.kurz", "match": "\\b(true|false|nothing)\\b" },
+        { "name": "variable.language.self.kurz", "match": "\\bself\\b" },
+        { "name": "keyword.operator.word.kurz", "match": "\\b(and|or|not|in|by)\\b" },
         {
           "match": "^\\s*(model)\\s+(\\w+)",
-          "captures": { "1": { "name": "storage.type.aipl" }, "2": { "name": "entity.name.type.aipl" } }
+          "captures": { "1": { "name": "storage.type.kurz" }, "2": { "name": "entity.name.type.kurz" } }
         },
         {
           "match": "^\\s*(type)\\s+(\\w+)(?=\\s*=)",
-          "captures": { "1": { "name": "storage.type.aipl" }, "2": { "name": "entity.name.type.aipl" } }
+          "captures": { "1": { "name": "storage.type.kurz" }, "2": { "name": "entity.name.type.kurz" } }
         },
         {
           "match": "^\\s*(test)\\s+(?=\")",
-          "captures": { "1": { "name": "keyword.control.aipl" } }
+          "captures": { "1": { "name": "keyword.control.kurz" } }
         },
-        { "name": "storage.modifier.aipl", "match": "^\\s*keep\\b" },
-        { "name": "keyword.control.aipl", "match": "\\b(if|else|for|while|return|use|try|catch|fail|break|continue)\\b" },
-        { "name": "support.type.aipl", "match": "(?<![.\\w])(int|float|bool|text)\\b(?!\\s*\\()" },
-        { "name": "constant.other.aipl", "match": "\\b[A-Z][A-Z0-9_]+\\b" },
-        { "name": "entity.name.type.aipl", "match": "\\b[A-Z]\\w*\\b" },
+        { "name": "storage.modifier.kurz", "match": "^\\s*keep\\b" },
+        { "name": "keyword.control.kurz", "match": "\\b(if|else|for|while|return|use|try|catch|fail|break|continue)\\b" },
+        { "name": "support.type.kurz", "match": "(?<![.\\w])(int|float|bool|text)\\b(?!\\s*\\()" },
+        { "name": "constant.other.kurz", "match": "\\b[A-Z][A-Z0-9_]+\\b" },
+        { "name": "entity.name.type.kurz", "match": "\\b[A-Z]\\w*\\b" },
         {
           "match": "^\\s*([^\\W\\d]\\w*)(?=\\(.*\\)\\s*(=(?!=)|:\\s*\\w))",
-          "captures": { "1": { "name": "entity.name.function.aipl" } }
+          "captures": { "1": { "name": "entity.name.function.kurz" } }
         },
-        { "name": "support.function.aipl", "match": "\\b[^\\W\\d]\\w*(?=\\()" },
-        { "name": "keyword.operator.aipl", "match": ":=|::|=>|\\.\\.<?|//|\\+\\+|[-+*/%]=|[=!<>]=|[-+*/%<>=]" }
+        { "name": "support.function.kurz", "match": "\\b[^\\W\\d]\\w*(?=\\()" },
+        { "name": "keyword.operator.kurz", "match": ":=|::|=>|\\.\\.<?|//|\\+\\+|[-+*/%]=|[=!<>]=|[-+*/%<>=]" }
       ]
     },
     "text": {
-      "name": "string.quoted.double.aipl",
+      "name": "string.quoted.double.kurz",
       "begin": "\"",
       "end": "\"",
       "patterns": [
-        { "name": "constant.character.escape.aipl", "match": "\\\\." },
+        { "name": "constant.character.escape.kurz", "match": "\\\\." },
         {
-          "name": "meta.embedded.aipl",
+          "name": "meta.embedded.kurz",
           "begin": "\\{",
           "end": "(:[+\\-]?\\.?\\d*[a-z%]?)?\\}",
-          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.aipl" } },
-          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.aipl" } },
+          "beginCaptures": { "0": { "name": "punctuation.section.embedded.begin.kurz" } },
+          "endCaptures": { "0": { "name": "punctuation.section.embedded.end.kurz" } },
           "patterns": [{ "include": "#braces" }, { "include": "#code" }]
         }
       ]

@@ -1,16 +1,16 @@
 {
-  "name": "aipl",
-  "displayName": "AIPL",
-  "description": "Run AIPL programs with one click, with colours for AIPL code. Keeps the AIPL language up to date.",
+  "name": "kurz",
+  "displayName": "Kurz",
+  "description": "Run Kurz programs with one click, with colours for Kurz code. Keeps the Kurz language up to date.",
   "version": "0.3.0",
-  "publisher": "aipl",
+  "publisher": "kurz",
   "license": "MIT",
   "icon": "icon.png",
   "galleryBanner": {
     "color": "#1e2a3a",
     "theme": "dark"
   },
-  "homepage": "https://theabdullahsaleem.github.io/AIPL/",
+  "homepage": "https://theabdullahsaleem.github.io/Kurz/",
   "bugs": {
     "url": "https://github.com/TheAbdullahSaleem/AIPL/issues"
   },
@@ -20,7 +20,7 @@
     "directory": "vscode"
   },
   "keywords": [
-    "aipl",
+    "kurz",
     "programming language",
     "compiler",
     "llvm",
@@ -34,7 +34,7 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:aipl"
+    "onLanguage:kurz"
   ],
   "scripts": {
     "vscode:prepublish": "node pack.js"
@@ -45,84 +45,84 @@
   "capabilities": {
     "untrustedWorkspaces": {
       "supported": false,
-      "description": "Running a program starts the AIPL compiler from the open folder, if there is one."
+      "description": "Running a program starts the Kurz compiler from the open folder, if there is one."
     }
   },
   "contributes": {
     "languages": [
       {
-        "id": "aipl",
+        "id": "kurz",
         "aliases": [
-          "AIPL"
+          "Kurz"
         ],
         "extensions": [
-          ".aipl"
+          ".kurz"
         ],
         "configuration": "./language.json"
       }
     ],
     "grammars": [
       {
-        "language": "aipl",
-        "scopeName": "source.aipl",
+        "language": "kurz",
+        "scopeName": "source.kurz",
         "path": "./grammar.json"
       }
     ],
     "commands": [
       {
-        "command": "aipl.run",
-        "title": "Run AIPL File",
+        "command": "kurz.run",
+        "title": "Run Kurz File",
         "icon": "$(play)"
       },
       {
-        "command": "aipl.build",
-        "title": "Build AIPL Program",
+        "command": "kurz.build",
+        "title": "Build Kurz Program",
         "icon": "$(package)"
       },
       {
-        "command": "aipl.update",
+        "command": "kurz.update",
         "title": "Get the Newest Version",
-        "category": "AIPL"
+        "category": "Kurz"
       }
     ],
     "menus": {
       "editor/title/run": [
         {
-          "command": "aipl.run",
-          "when": "resourceExtname == .aipl",
+          "command": "kurz.run",
+          "when": "resourceExtname == .kurz",
           "group": "navigation@0"
         },
         {
-          "command": "aipl.build",
-          "when": "resourceExtname == .aipl",
+          "command": "kurz.build",
+          "when": "resourceExtname == .kurz",
           "group": "navigation@1"
         }
       ],
       "commandPalette": [
         {
-          "command": "aipl.run",
-          "when": "resourceExtname == .aipl"
+          "command": "kurz.run",
+          "when": "resourceExtname == .kurz"
         },
         {
-          "command": "aipl.build",
-          "when": "resourceExtname == .aipl"
+          "command": "kurz.build",
+          "when": "resourceExtname == .kurz"
         }
       ]
     },
     "configuration": {
-      "title": "AIPL",
+      "title": "Kurz",
       "properties": {
-        "aipl.path": {
+        "kurz.path": {
           "type": "string",
           "default": "",
           "scope": "machine",
-          "description": "The AIPL compiler to use. Leave empty to use a nearby AIPL folder that is set up, or else the AIPL that comes with this extension."
+          "description": "The Kurz compiler to use. Leave empty to use a nearby Kurz folder that is set up, or else the Kurz that comes with this extension."
         },
-        "aipl.updates": {
+        "kurz.updates": {
           "type": "boolean",
           "default": true,
           "scope": "machine",
-          "description": "Get new versions of the AIPL language from GitHub by itself, once a day. Only versions that passed all of AIPL's tests are used."
+          "description": "Get new versions of the Kurz language from GitHub by itself, once a day. Only versions that passed all of Kurz's tests are used."
         }
       }
     }
