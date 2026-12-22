@@ -2,7 +2,7 @@
   "name": "kurz",
   "displayName": "Kurz",
   "description": "Run Kurz programs with one click, with colours for Kurz code. Keeps the Kurz language up to date.",
-  "version": "0.3.0",
+  "version": "0.0.1",
   "publisher": "Mewton1",
   "license": "MIT",
   "icon": "icon.png",
