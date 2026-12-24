@@ -1,6 +1,6 @@
 # Kurz for VS Code
 
-Run [Kurz](https://theabdullahsaleem.github.io/kurz/) programs with one click. Kurz is a small, readable language that compiles to fast machine code and is about as short as Python.
+Run [Kurz](https://theabdullahsaleem.github.io/kurz/) programs with one click. Kurz is a small, readable language that compiles to fast machine code and is a little shorter than Python.
 
 ```
 name := ask("What is your name? ")
