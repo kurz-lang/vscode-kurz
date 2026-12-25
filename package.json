@@ -10,13 +10,13 @@
     "color": "#1e2a3a",
     "theme": "dark"
   },
-  "homepage": "https://theabdullahsaleem.github.io/kurz/",
+  "homepage": "https://kurz-lang.github.io/kurz/",
   "bugs": {
-    "url": "https://github.com/TheAbdullahSaleem/kurz/issues"
+    "url": "https://github.com/kurz-lang/kurz/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TheAbdullahSaleem/kurz.git",
+    "url": "https://github.com/kurz-lang/kurz.git",
     "directory": "vscode"
   },
   "keywords": [
