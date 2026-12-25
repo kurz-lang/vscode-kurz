@@ -12,12 +12,11 @@
   },
   "homepage": "https://kurz-lang.github.io/kurz/",
   "bugs": {
-    "url": "https://github.com/kurz-lang/kurz/issues"
+    "url": "https://github.com/kurz-lang/vscode-kurz/issues"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/kurz-lang/kurz.git",
-    "directory": "vscode"
+    "url": "https://github.com/kurz-lang/vscode-kurz.git"
   },
   "keywords": [
     "kurz",

@@ -1,0 +1,40 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          repository: kurz-lang/kurz
+      - uses: actions/checkout@v5
+        with:
+          path: vscode
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test how the extension chooses a version of Kurz
+        shell: bash
+        working-directory: vscode/test
+        run: node ../pack.js && node language.js
+      - name: Pack the extension
+        shell: bash
+        working-directory: vscode
+        run: npx --yes @vscode/vsce@3 package -o fresh.vsix
+      - name: Test the extension in VS Code
+        shell: bash
+        working-directory: vscode/test
+        run: |
+          npm install --no-save --no-audit --no-fund @vscode/test-electron@2
+          start=
+          [ "$RUNNER_OS" = Linux ] && start="xvfb-run -a"
+          $start node run.js ../fresh.vsix

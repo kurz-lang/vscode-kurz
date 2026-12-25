@@ -1,4 +1,7 @@
 test/**
+.github/**
+.gitattributes
+CONTRIBUTING.md
 pack.js
 *.vsix
 node_modules/**

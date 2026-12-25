@@ -49,4 +49,4 @@ Intel Macs are not supported yet.
 
 ## Learn Kurz
 
-The [guide](https://kurz-lang.github.io/kurz/) explains the whole language with examples you can run. Problems and ideas are welcome as [issues on GitHub](https://github.com/kurz-lang/kurz/issues).
+The [guide](https://kurz-lang.github.io/kurz/) explains the whole language with examples you can run. Problems and ideas are welcome as issues: about the [extension](https://github.com/kurz-lang/vscode-kurz/issues), or about the [language](https://github.com/kurz-lang/kurz/issues).
