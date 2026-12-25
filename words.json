@@ -259,6 +259,7 @@
   {"name":"fetch","kind":"function","of":"","form":"fetch(url)","about":"Gets a web address: .status and .text"},
   {"name":"start_fetch","kind":"function","of":"","form":"start_fetch(url)","about":"Gets a web address without waiting: .is_done() and .answer()"},
   {"name":"start_send","kind":"function","of":"","form":"start_send(\"POST\", url, text)","about":"Sends text without waiting: .is_done() and .answer()"},
+  {"name":"is_held","kind":"function","of":"","form":"is_held(\"left\")","about":"Whether this key is down now, for games"},
   {"name":"use_theme","kind":"function","of":"","form":"use_theme(Theme(accent = \"#ff8800\"))","about":"The colours of the whole program"},
   {"name":"send","kind":"function","of":"","form":"send(\"POST\", url, text)","about":"Sends text to a web address: .status and .text"},
   {"name":"int","kind":"function","of":"","form":"int(\"4\")","about":"A whole number from text or a decimal"},

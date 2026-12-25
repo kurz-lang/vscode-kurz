@@ -44,7 +44,7 @@ const MORE = [
     ["serve", "serve(8000, \\{\"GET /\" = home})", "Starts a web server"], ["allow_origin", "allow_origin(\"https://example.com\")", "Lets web pages from this address use the server"],
     ["use_https", "use_https(certificate, key)", "Serves over HTTPS with these files"], ["log_requests", "log_requests(true)", "Prints each request to the server"],
     ["escape_html", "escape_html(text)", "Makes text safe to put into a web page"], ["fetch", "fetch(url)", "Gets a web address: .status and .text"], ["start_fetch", "start_fetch(url)", "Gets a web address without waiting: .is_done() and .answer()"],
-    ["start_send", "start_send(\"POST\", url, text)", "Sends text without waiting: .is_done() and .answer()"], ["use_theme", "use_theme(Theme(accent = \"#ff8800\"))", "The colours of the whole program"], ["send", "send(\"POST\", url, text)", "Sends text to a web address: .status and .text"],
+    ["start_send", "start_send(\"POST\", url, text)", "Sends text without waiting: .is_done() and .answer()"], ["is_held", "is_held(\"left\")", "Whether this key is down now, for games"], ["use_theme", "use_theme(Theme(accent = \"#ff8800\"))", "The colours of the whole program"], ["send", "send(\"POST\", url, text)", "Sends text to a web address: .status and .text"],
     ["int", "int(\"4\")", "A whole number from text or a decimal"], ["float", "float(\"2.5\")", "A decimal number from text or a whole number"]]],
   ["model", "", [
     ["Time", "Time(2026, 12, 21)", "A date and time: year, month, day, hour, minute, second"], ["Request", "Request", "What a web server gets"], ["Upload", "Upload", "A file that a form sent"],

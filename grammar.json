@@ -20,7 +20,7 @@
         },
         {
           "name": "constant.numeric.kurz",
-          "match": "\\b\\d[\\d_]*(\\.\\d+)?\\b"
+          "match": "\\b(0[xX][0-9a-fA-F]+|\\d[\\d_]*(\\.\\d+)?)\\b"
         },
         {
           "name": "constant.language.kurz",
