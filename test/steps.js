@@ -56,5 +56,44 @@ exports.run = async () => {
   console.log("a program with a mistake");
   fs.writeFileSync(path.join(folder, "wrong.kurz"), "print(missing)\n");
   assert.strictEqual(await press("kurz.run", vscode.Uri.file(path.join(folder, "wrong.kurz"))), 1);
+
+  console.log("suggestions, explanations, places and the outline");
+  const names = vscode.Uri.file(path.join(folder, "names.kurz"));
+  fs.writeFileSync(names.fsPath, 'model Item(name, price):\n    total() = price * 2\nitems := [Item("tea", 2)]\nitems.\nprint(items)\n');
+  await vscode.window.showTextDocument(await vscode.workspace.openTextDocument(names));
+  const labels = async (line, column) => (await vscode.commands.executeCommand("vscode.executeCompletionItemProvider", names, new vscode.Position(line, column))).items.map(x => x.label);
+  const members = await labels(3, 6);
+  for (const name of ["add", "sort", "heap_push"]) assert(members.includes(name), name);
+  const plain = await labels(4, 2);
+  for (const name of ["print", "items", "Item", "while"]) assert(plain.includes(name), name);
+  const about = await vscode.commands.executeCommand("vscode.executeHoverProvider", names, new vscode.Position(4, 2));
+  assert(about.length > 0 && about[0].contents.some(x => x.value.includes("print")));
+  const places = await vscode.commands.executeCommand("vscode.executeDefinitionProvider", names, new vscode.Position(4, 8));
+  assert.strictEqual(places[0].range.start.line, 2);
+  const symbols = await vscode.commands.executeCommand("vscode.executeDocumentSymbolProvider", names);
+  assert.strictEqual(symbols[0].name, "Item");
+  assert.deepStrictEqual(symbols[0].children.map(x => x.name), ["name", "price", "total"]);
+
+  console.log("a mistake is underlined, and goes away again");
+  const mistake = vscode.Uri.file(path.join(folder, "wrong.kurz"));
+  const wrong = await vscode.workspace.openTextDocument(mistake);
+  const wait = async done => {
+    for (let i = 0; i < 300 && !done(); i++) await new Promise(resolve => setTimeout(resolve, 100));
+    assert(done());
+  };
+  await wait(() => vscode.languages.getDiagnostics(mistake).length === 1);
+  assert(vscode.languages.getDiagnostics(mistake)[0].message.includes("missing"));
+  const better = new vscode.WorkspaceEdit();
+  better.replace(mistake, new vscode.Range(0, 0, 1, 0), "print(1)\n");
+  await vscode.workspace.applyEdit(better);
+  await wrong.save();
+  await wait(() => vscode.languages.getDiagnostics(mistake).length === 0);
+
+  console.log("tests in a program");
+  const tested = vscode.Uri.file(path.join(folder, "tested.kurz"));
+  fs.writeFileSync(tested.fsPath, 'test "adds": check(1 + 1 == 2)\n');
+  assert.strictEqual(await press("kurz.test", tested), 0);
+  fs.writeFileSync(tested.fsPath, 'test "adds": check(1 + 1 == 3)\n');
+  assert.strictEqual(await press("kurz.test", tested), 1);
   console.log("The extension works");
 };

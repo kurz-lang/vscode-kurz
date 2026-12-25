@@ -2,8 +2,14 @@
 
 ## 0.0.2
 
-- Colours for `elif`, which is short for `else if`; it lines up with its `if` as you type.
-- Comes with the newest Kurz: clearer mistakes that say what was meant, and a faster `kurz run`.
+- **Suggestions** while you type: the names in your program, all built-in functions, and after a dot the methods and fields that fit.
+- **Explanations** when the mouse is over a word, **Go to Definition**, and an outline of models and functions.
+- **Mistakes are underlined** when you open or save a file. `kurz.check` turns it off.
+- **Test Kurz File** runs the tests in a file.
+- Snippets for functions, models, loops, choices, tests and a web server.
+- Colours for `elif`, `match`, `is`, `it`, text between `"""`, fields after a dot, and all widths in `{}` such as `{name:<8}`.
+- Comes with the newest Kurz: a shorter language with `match`, `it`, tuples, records and patterns, the backend features, clearer mistakes that say what was meant, a faster `kurz run` and less memory.
+- The extension has its own repository, kurz-lang/vscode-kurz.
 
 ## 0.0.1
 

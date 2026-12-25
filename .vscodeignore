@@ -1,4 +1,5 @@
 test/**
+make_words.js
 .github/**
 .gitattributes
 CONTRIBUTING.md

@@ -1,10 +1,11 @@
-// Adds the play button for .kurz files. The Kurz language comes with the extension and is kept up to date from
+// Adds the buttons for .kurz files; help.js adds suggestions and shows mistakes. The Kurz language comes with the extension and is kept up to date from
 // GitHub; LLVM is downloaded the first time.
 const vscode = require("vscode");
 const fs = require("fs");
 const path = require("path");
 const { install, ready, systems, libraries } = require("./download.js");
 const { useNewest, checkForUpdates, readVersion, program } = require("./language.js");
+const help = require("./help.js");
 
 const WINDOWS = process.platform === "win32";
 const SYSTEM = `${{ win32: "windows", darwin: "mac" }[process.platform] || process.platform}-${process.arch}`;
@@ -91,6 +92,14 @@ async function start(context, command, name, uri) {
   return vscode.tasks.executeTask(task);
 }
 
+// The compiler for checking a program while it is written: nothing is downloaded or replaced for that
+function compilerForChecks(context, file) {
+  const chosen = vscode.workspace.getConfiguration("kurz").get("path") || findCompiler(file);
+  if (chosen) return fs.existsSync(chosen) ? { compiler: chosen } : undefined;
+  if (!systems.includes(SYSTEM) || !ready(home(context), SYSTEM) || !fs.existsSync(program(home(context), SYSTEM))) return undefined;
+  return { compiler: program(home(context), SYSTEM), env: { KURZ_HOME: home(context) } };
+}
+
 // The command "Kurz: Get the Newest Version": checks GitHub now, instead of once a day
 async function updateNow(context) {
   if (!systems.includes(SYSTEM)) {
@@ -113,7 +122,9 @@ exports.activate = context => {
   context.subscriptions.push(
     vscode.commands.registerCommand("kurz.run", uri => start(context, "run", "Run", uri)),
     vscode.commands.registerCommand("kurz.build", uri => start(context, "build", "Build", uri)),
-    vscode.commands.registerCommand("kurz.update", () => updateNow(context))
+    vscode.commands.registerCommand("kurz.test", uri => start(context, "test", "Test", uri)),
+    vscode.commands.registerCommand("kurz.update", () => updateNow(context)),
+    ...help.start(file => compilerForChecks(context, file))
   );
   // In the background; the new version is used from the next time a program starts
   if (updatesWanted() && systems.includes(SYSTEM)) checkForUpdates(bundled(context), home(context), SYSTEM, false);

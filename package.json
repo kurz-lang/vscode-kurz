@@ -1,7 +1,7 @@
 {
   "name": "kurz-lang",
   "displayName": "Kurz Language",
-  "description": "Run Kurz programs with one click, with colours for Kurz code. Keeps the Kurz language up to date.",
+  "description": "Suggestions, colours, mistakes and one-click running for Kurz programs. Keeps the Kurz language up to date.",
   "version": "0.0.2",
   "publisher": "Mewton1",
   "license": "MIT",
@@ -29,7 +29,9 @@
     "vscode": "^1.80.0"
   },
   "categories": [
-    "Programming Languages"
+    "Programming Languages",
+    "Snippets",
+    "Linters"
   ],
   "main": "./extension.js",
   "activationEvents": [
@@ -57,7 +59,11 @@
         "extensions": [
           ".kurz"
         ],
-        "configuration": "./language.json"
+        "configuration": "./language.json",
+        "icon": {
+          "light": "./icon.png",
+          "dark": "./icon.png"
+        }
       }
     ],
     "grammars": [
@@ -79,6 +85,11 @@
         "icon": "$(package)"
       },
       {
+        "command": "kurz.test",
+        "title": "Test Kurz File",
+        "icon": "$(beaker)"
+      },
+      {
         "command": "kurz.update",
         "title": "Get the Newest Version",
         "category": "Kurz"
@@ -95,6 +106,11 @@
           "command": "kurz.build",
           "when": "resourceExtname == .kurz",
           "group": "navigation@1"
+        },
+        {
+          "command": "kurz.test",
+          "when": "resourceExtname == .kurz",
+          "group": "navigation@2"
         }
       ],
       "commandPalette": [
@@ -104,6 +120,10 @@
         },
         {
           "command": "kurz.build",
+          "when": "resourceExtname == .kurz"
+        },
+        {
+          "command": "kurz.test",
           "when": "resourceExtname == .kurz"
         }
       ]
@@ -122,8 +142,19 @@
           "default": true,
           "scope": "machine",
           "description": "Get new versions of the Kurz language from GitHub by itself, once a day. Only versions that passed all of Kurz's tests are used."
+        },
+        "kurz.check": {
+          "type": "boolean",
+          "default": true,
+          "description": "Underline mistakes when a file is opened or saved. The program is compiled for that, but not run."
         }
       }
-    }
+    },
+    "snippets": [
+      {
+        "language": "kurz",
+        "path": "./snippets.json"
+      }
+    ]
   }
 }

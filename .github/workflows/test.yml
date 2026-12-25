@@ -25,7 +25,11 @@ jobs:
       - name: Test how the extension chooses a version of Kurz
         shell: bash
         working-directory: vscode/test
-        run: node ../pack.js && node language.js
+        run: node ../pack.js && node language.js && node suggest.js
+      - name: Test the colours
+        shell: bash
+        working-directory: vscode/test
+        run: npm install --no-save --no-audit --no-fund vscode-textmate@9 vscode-oniguruma@2 && node colours.js
       - name: Pack the extension
         shell: bash
         working-directory: vscode
