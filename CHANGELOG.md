@@ -1,5 +1,12 @@
 # Changes
 
+## 0.0.3
+
+- **Format Document** gives a program the usual layout, like the new `kurz format`.
+- Suggestions and explanations for what is new in Kurz: themes, gauges, big text and `is_held` for terminal programs, `start_fetch` for loading in the background, and `list_files`.
+- Colours for numbers such as `0xFF`.
+- Comes with the newest Kurz: lists, bytes and whole libraries for C files, `kurz format`, and faster maps.
+
 ## 0.0.2
 
 - **Suggestions** while you type: the names in your program, all built-in functions, and after a dot the methods and fields that fit.

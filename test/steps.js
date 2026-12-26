@@ -89,6 +89,16 @@ exports.run = async () => {
   await wrong.save();
   await wait(() => vscode.languages.getDiagnostics(mistake).length === 0);
 
+  console.log("Format Document gives the usual layout");
+  const messy = vscode.Uri.file(path.join(folder, "messy.kurz"));
+  fs.writeFileSync(messy.fsPath, "x:=1\nif x==1:\n  print( x,2 )\n");
+  await vscode.workspace.openTextDocument(messy);
+  const changes = await vscode.commands.executeCommand("vscode.executeFormatDocumentProvider", messy, { tabSize: 4, insertSpaces: true });
+  const tidy = new vscode.WorkspaceEdit();
+  tidy.set(messy, changes);
+  await vscode.workspace.applyEdit(tidy);
+  assert.strictEqual((await vscode.workspace.openTextDocument(messy)).getText().replace(/\r/g, ""), "x := 1\nif x == 1:\n    print(x, 2)\n");
+
   console.log("tests in a program");
   const tested = vscode.Uri.file(path.join(folder, "tested.kurz"));
   fs.writeFileSync(tested.fsPath, 'test "adds": check(1 + 1 == 2)\n');

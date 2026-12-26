@@ -1,6 +1,8 @@
 // Shows suggestions, explanations, the outline and mistakes in VS Code. What they say comes from suggest.js.
 const vscode = require("vscode");
-const { spawn } = require("child_process");
+const { spawn, execFile } = require("child_process");
+const fsp = require("fs/promises");
+const os = require("os");
 const fs = require("fs");
 const path = require("path");
 const { scan, suggestions, meanings, mistakes } = require("./suggest.js");
@@ -110,6 +112,26 @@ function checker(compiler) {
   };
 }
 
+// Format Document, with kurz format. It works on a copy, so changes that are not saved are formatted too. A program with
+// a mistake in its layout stays as it is.
+async function format(compiler, document) {
+  const own = compiler(document.uri.fsPath);
+  if (!own) return [];
+  const folder = await fsp.mkdtemp(path.join(os.tmpdir(), "kurz-"));
+  const copy = path.join(folder, "program.kurz");
+  const old = document.getText();
+  try {
+    await fsp.writeFile(copy, old);
+    await new Promise((resolve, reject) => execFile(own.compiler, ["format", copy], { env: { ...process.env, ...own.env }, windowsHide: true }, problem => problem ? reject(problem) : resolve()));
+    const made = await fsp.readFile(copy, "utf8");
+    return made === old ? [] : [vscode.TextEdit.replace(new vscode.Range(document.positionAt(0), document.positionAt(old.length)), made)];
+  } catch {
+    return [];
+  } finally {
+    await fsp.rm(folder, { recursive: true, force: true });
+  }
+}
+
 function start(compiler) {
   const { check, parts } = checker(compiler);
   vscode.workspace.textDocuments.forEach(check);
@@ -118,7 +140,8 @@ function start(compiler) {
     vscode.languages.registerCompletionItemProvider("kurz", { provideCompletionItems: complete }, "."),
     vscode.languages.registerHoverProvider("kurz", { provideHover: hover }),
     vscode.languages.registerDefinitionProvider("kurz", { provideDefinition: define }),
-    vscode.languages.registerDocumentSymbolProvider("kurz", { provideDocumentSymbols: outline })
+    vscode.languages.registerDocumentSymbolProvider("kurz", { provideDocumentSymbols: outline }),
+    vscode.languages.registerDocumentFormattingEditProvider("kurz", { provideDocumentFormattingEdits: document => format(compiler, document) })
   ];
 }
 

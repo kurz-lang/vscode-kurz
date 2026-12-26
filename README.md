@@ -28,6 +28,7 @@ A program that uses C files needs Clang as well. Kurz downloads it by itself the
 - Run, build and test buttons for `.kurz` files
 - Suggestions while you type: the names in your program, every built-in function, and after a dot what fits there, such as the methods of a list or the fields of your model
 - Explanations when the mouse is over a word, **Go to Definition**, and an outline of the models and functions
+- **Format Document** (`Shift+Alt+F`) gives a program the usual layout; with VS Code's setting `editor.formatOnSave`, saving does it
 - Mistakes underlined at their line when you open or save a file
 - Snippets, such as `for`, `model`, `match`, `test` and `serve`
 - Colours for Kurz code, including the code inside `"{...}"` in text

@@ -94,6 +94,7 @@
   {"name":"delete_file","kind":"function","of":"","form":"delete_file(path)","about":"Gives back whether it worked"},
   {"name":"move_file","kind":"function","of":"","form":"move_file(from, to)","about":"Gives back whether it worked"},
   {"name":"make_folder","kind":"function","of":"","form":"make_folder(path)","about":"Gives back whether it worked"},
+  {"name":"list_files","kind":"function","of":"","form":"list_files(folder)","about":"The names in a folder, in the order of the alphabet; those of folders end with /"},
   {"name":"arguments","kind":"function","of":"","form":"arguments()","about":"A list of what was typed after the program's name"},
   {"name":"run_program","kind":"function","of":"","form":"run_program([\"git\", \"status\"])","about":"Runs another program and gives back its exit code, or -1 if it cannot start"},
   {"name":"run_with_files","kind":"function","of":"","form":"run_with_files(command, input, output)","about":"The same, with its input read from a file (\"\" for none) and everything it shows saved to a file"},
